@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamondemerald Server</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #0a0a0a; color: white;
+        }
+
+        /* ГЛАВНЫЙ ЭКРАН */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://i.ibb.co/BVgQv8B5/1000144703.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center;
+        }
+
+        h1 { font-size: clamp(30px, 8vw, 60px); margin-bottom: 30px; text-transform: uppercase; }
+
+        .btn-list { display: flex; flex-direction: column; gap: 15px; width: 320px; }
+        .btn {
+            padding: 20px; text-decoration: none; color: white; font-weight: bold;
+            border-radius: 15px; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.1);
+            transition: 0.2s;
+        }
+        .blue { background: #007bff; } 
+        .green { background: #28a745; } 
+        .yellow { background: #ffc107; color: #000; }
+        .btn:hover { transform: scale(1.05); opacity: 0.9; }
+
+        /* СЕКЦИИ ИНФО */
+        .section-container { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        
+        .info-box {
+            background: #151515; padding: 35px; border-radius: 25px;
+            border-left: 8px solid #28a745; line-height: 1.8; font-size: 18px;
+        }
+        .info-box b { color: #ff4444; }
+
+        /* ИНТЕРФЕЙС МОБОВ */
+        .mob-block {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-top: 100px; gap: 40px; padding: 30px;
+            background: rgba(255,255,255,0.02); border-radius: 30px;
+        }
+        .mob-info-text { flex: 1; }
+        .mob-info-text h2 { font-size: 35px; color: #ffc107; margin-bottom: 20px; text-transform: uppercase; line-height: 1.1; }
+        .mob-info-text p { font-size: 19px; color: #ccc; }
+        .mob-photo-right { flex: 1; text-align: right; }
+        .mob-photo-right img {
+            width: 100%; max-width: 450px; border-radius: 20px;
+            border: 4px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        /* СОЦ СЕТИ */
+        .social-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px; margin-top: 40px;
+        }
+        .social-card {
+            background: #111; border-radius: 25px; overflow: hidden;
+            border: 1px solid #222; transition: 0.3s;
+            display: flex; flex-direction: column;
+        }
+        .social-card:hover { transform: translateY(-10px); }
+        .social-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .social-content { padding: 25px; text-align: center; flex-grow: 1; }
+        
+        .social-btn {
+            display: inline-block; padding: 12px 25px; color: white; text-decoration: none; 
+            font-weight: bold; border-radius: 10px; text-transform: uppercase; margin-top: 10px;
+        }
+        .yt-btn { background: #ff0000; }
+        .dc-btn { background: #5865F2; }
+        .tt-btn { background: #000000; border: 1px solid #fff; }
+
+        @media (max-width: 850px) {
+            .mob-block { flex-direction: column; text-align: center; }
+            .mob-photo-right { order: -1; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Diamondemerald</h1>
+        <div class="btn-list">
+            <a href="#social" class="btn blue">СОЦ СЕТИ</a>
+            <a href="#info" class="btn green">КРАТКОЕ ИНФО ПРО СЕРВЕР</a>
+            <a href="#mobs" class="btn yellow">МОБЫ</a>
+        </div>
+    </section>
+
+    <section id="info" class="section-container">
+        <h2 style="text-align: center; font-size: 35px; margin-bottom: 40px;">КРАТКОЕ ИНФО ПРО СЕРВЕР</h2>
+        <div class="info-box">
+            <p>1. <b>Читы запрещены.</b> Любые читы (X-Ray, киллаура, баритон и прочие) строго запрещены администрацией сервера!</p>
+            <p>2. <b>Гриферство частично разрешено.</b> Гриферство на сервере полностью разрешено. Самое главное, чтобы это не касалось "серверных структур", таких как спавн, данжи и ивент-зоны.</p>
+            <p>3. <b>РЕКЛАМА.</b> Реклама посторонних сайтов, магазинов, серверов, приложений и прочего — КАТЕГОРИЧЕСКИ запрещена!</p>
+            <p>4. <b>Торговля.</b> Торговля предметами за реальные деньги запрещена.</p>
+            <p>5. <b>Стабильность.</b> Также запрещены вещи, которые мешают стабильной работе сервера.</p>
+            <p>6. <b>Чат и поведение.</b> Спам, спам с оскорблениями модерации, сервера, разглашение посторонних ссылок и прочего, или оскорбления определенных личностей — ЗАПРЕЩЕНО!</p>
+            <p><i>За нарушение правил в качестве наказания игрок может получить бан на определенное время, бан навсегда, бан по IP или мут.</i></p>
+            <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
+            <p><b>Что есть на сервере?</b><br>Пока что на сервере нет ничего крупного, только кастомные данжи, мобы, предметы и ивенты.</p>
+        </div>
+    </section>
+
+    <section id="mobs" class="section-container">
+        <h2 style="text-align: center; font-size: 35px; margin-bottom: 20px;">ИНФОРМАЦИЯ ПРО МОБОВ</h2>
+
+        <div class="mob-block">
+            <div class="mob-info-text">
+                <h2>ИНФОРМАЦИЯ<br>ПРО МОБА</h2>
+                <p><b>Минотавр</b> — это пока что единственный босс, у которого нет приспешников. У него 300 ХП, и если у вас есть незеритовая или алмазная броня, то у вас не будет трудностей с ним. Встретить его можно только в специальном данже "Арена Минотавра". Он будет каждые десять секунд кидать в вас фаерболы и бить молнией по вам и вокруг арены. При смерти с него выпадает железный меч и его голова.</p>
+            </div>
+            <div class="mob-photo-right"><img src="https://i.ibb.co/3ykvXb6C/1000144725.jpg" alt="Минотавр"></div>
+        </div>
+
+        <div class="mob-block">
+            <div class="mob-info-text">
+                <h2>ИНФОРМАЦИЯ<br>ПРО МОБА</h2>
+                <p><b>Хранитель джунглей</b> — это довольно быстрый босс, который спавнит своих приспешников, а именно быстрых зомби в кольчужной броне с каменным мечом. Спавнит он их по две штуки. Встретить его можно только в данже "Джунглевая темница". Открыв комнату к спавнеру с пещерными пауками, вы найдете кнопку, при нажатии которой провалитесь в комнату с боссом.</p>
+            </div>
+            <div class="mob-photo-right"><img src="https://i.ibb.co/PZb07t9q/1000144722.jpg" alt="Хранитель джунглей"></div>
+        </div>
+
+        <div class="mob-block">
+            <div class="mob-info-text">
+                <h2>ИНФОРМАЦИЯ<br>ПРО МОБА</h2>
+                <p><b>Приспешник хранителя джунглей</b> — обычный зомби с кольчужной бронёй и мечом.</p>
+            </div>
+            <div class="mob-photo-right"><img src="https://i.ibb.co/QvBn9BzT/1000144720.jpg" alt="Приспешник"></div>
+        </div>
+
+        <div class="mob-block">
+            <div class="mob-info-text">
+                <h2>ИНФОРМАЦИЯ<br>ПРО МОБА</h2>
+                <p><b>Пожиратель</b> — это древний зомбифицированный пиглин, который вместе с группой своих братьев пытался сбежать в Незер, но их портал сломался, из-за чего все они превратились в зомбифицированных пиглинов. Он остался запечатанным в пещере со сломанным порталом, полностью потеряв память. Спавнит мобов "Зверь Пожирателя" и "Приспешник Пожирателя". При смерти дропает свою голову. Встретить можно в специальном данже "Заброшенный портал беженцев".</p>
+            </div>
+            <div class="mob-photo-right"><img src="https://i.ibb.co/7tpGBz90/1000144726.jpg" alt="Пожиратель"></div>
+        </div>
+
+        <div class="mob-block">
+            <div class="mob-info-text">
+                <h2>ИНФОРМАЦИЯ<br>ПРО МОБА</h2>
+                <p><b>Фараон Раки</b> — древний фараон, который, по слухам, был «королём пустыни», так как почти каждая пустынная деревня была им завоёвана. После массовой революции и гибели его войска Раки заключил сделку с ведьмой: взамен на свою душу он получил магию и силу, но превратился в нежить. Теперь он способен призывать своих элитных воинов пачками. Когда у него мало ХП, он начинает по три штуки спавнить своих воинов. При смерти дропает голову, песчаник, золотое яблоко и с маленьким шансом — алмазный меч. Встретить можно в специальном данже "Пирамида Раки".</p>
+            </div>
+            <div class="mob-photo-right"><img src="https://i.ibb.co/kgWVH33K/1000144723.jpg" alt="Фараон Раки"></div>
+        </div>
+
+        <div class="mob-block">
+            <div class="mob-info-text">
+                <h2>ИНФОРМАЦИЯ<br>ПРО МОБА</h2>
+                <p><b>Элитный воин Раки</b> — обычный зомби с золотой бронёй, чуть быстрее и с мечом на заговор огня.</p>
+            </div>
+            <div class="mob-photo-right"><img src="https://i.ibb.co/xTQLNKj/1000144727.jpg" alt="Воин Раки"></div>
+        </div>
+    </section>
+
+    <section id="social" class="section-container">
+        <h2 style="text-align: center; font-size: 35px; margin-bottom: 40px;">НАШИ СОЦ СЕТИ</h2>
+        <div class="social-grid">
+            <div class="social-card" style="border-color: #ff0000;">
+                <img src="https://i.ibb.co/3YvF7ync/image.png" alt="YouTube">
+                <div class="social-content">
+                    <h3 style="color: #ff0000;">YouTube</h3>
+                    <a href="https://youtube.com/@goldenviral-s5g?si=7aM7zSdpS7BVtX8G" target="_blank" class="social-btn yt-btn">Перейти</a>
+                </div>
+            </div>
+            <div class="social-card" style="border-color: #5865F2;">
+                <img src="https://i.ibb.co/hxTHD0rM/image.png" alt="Discord">
+                <div class="social-content">
+                    <h3 style="color: #5865F2;">Discord</h3>
+                    <a href="https://discord.gg/TgB3STHyzg" target="_blank" class="social-btn dc-btn">Войти</a>
+                </div>
+            </div>
+            <div class="social-card" style="border-color: #00f2ea;">
+                <img src="https://i.ibb.co/rKnZ2MPc/image.png" alt="TikTok">
+                <div class="social-content">
+                    <h3 style="color: #00f2ea;">TikTok</h3>
+                    <a href="https://www.tiktok.com/@diamond.emerald64?_r=1&_t=ZS-945Ippnht4S" target="_blank" class="social-btn tt-btn">Смотреть</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 50px; color: #444;">
+        &copy; 2026 Diamondemerald Server Project
+    </footer>
+
+</body>
+</html>
